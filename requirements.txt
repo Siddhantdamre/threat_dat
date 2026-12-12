@@ -1,3 +1,7 @@
-Flask==2.1.1
-elasticsearch==8.4.3
-Flask-Cors==3.1.1
+Flask>=3.0
+numpy>=1.26
+scikit-learn>=1.4
+joblib>=1.3
+pytest>=8
+# optional: only when ELASTICSEARCH_URL is set
+# elasticsearch>=8.4

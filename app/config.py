@@ -1,3 +1,6 @@
+import os
+
+
 class Config:
-    ELASTICSEARCH_URL = "http://localhost:9200"  # URL for Elasticsearch
-    SECRET_KEY = 'your-secret-key'
+    ELASTICSEARCH_URL = os.environ.get("ELASTICSEARCH_URL")  # unset = in-memory log store
+    SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-not-secret")
