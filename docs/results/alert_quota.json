@@ -1,0 +1,288 @@
+{
+  "generated_by": "python experiments/alert_quota.py",
+  "seed": 20261212,
+  "days_per_setting": 10,
+  "sessions_per_day": 10000,
+  "data": "synthetic (app/synth.py); no real logs",
+  "alert_quota": {
+    "0.0": {
+      "contamination_0.1 (original)": {
+        "alerts": 1021.1,
+        "true_alerts": 0.0,
+        "false_alerts": 1021.1,
+        "precision": 0.0,
+        "recall": null,
+        "recall_by_type": {}
+      },
+      "calibrated_fpr_0.2%": {
+        "alerts": 16.2,
+        "true_alerts": 0.0,
+        "false_alerts": 16.2,
+        "precision": 0.0,
+        "recall": null,
+        "recall_by_type": {}
+      },
+      "calibrated_0.2% + range_guard": {
+        "alerts": 22.1,
+        "true_alerts": 0.0,
+        "false_alerts": 22.1,
+        "precision": 0.0,
+        "recall": null,
+        "recall_by_type": {}
+      }
+    },
+    "0.001": {
+      "contamination_0.1 (original)": {
+        "alerts": 1025.5,
+        "true_alerts": 9.7,
+        "false_alerts": 1015.8,
+        "precision": 0.0095,
+        "recall": 0.97,
+        "recall_by_type": {
+          "spray": 1.0,
+          "scan": 0.9,
+          "exfil": 1.0,
+          "slow_exfil": 1.0
+        }
+      },
+      "calibrated_fpr_0.2%": {
+        "alerts": 21.3,
+        "true_alerts": 3.2,
+        "false_alerts": 18.1,
+        "precision": 0.1525,
+        "recall": 0.32,
+        "recall_by_type": {
+          "spray": 0.5,
+          "scan": 0.0333,
+          "exfil": 0.6,
+          "slow_exfil": 0.2
+        }
+      },
+      "calibrated_0.2% + range_guard": {
+        "alerts": 28.3,
+        "true_alerts": 7.4,
+        "false_alerts": 20.9,
+        "precision": 0.2689,
+        "recall": 0.74,
+        "recall_by_type": {
+          "spray": 1.0,
+          "scan": 1.0,
+          "exfil": 0.5,
+          "slow_exfil": 0.2
+        }
+      }
+    },
+    "0.01": {
+      "contamination_0.1 (original)": {
+        "alerts": 1114.8,
+        "true_alerts": 97.3,
+        "false_alerts": 1017.5,
+        "precision": 0.0873,
+        "recall": 0.973,
+        "recall_by_type": {
+          "spray": 1.0,
+          "scan": 0.892,
+          "exfil": 1.0,
+          "slow_exfil": 1.0
+        }
+      },
+      "calibrated_fpr_0.2%": {
+        "alerts": 53.0,
+        "true_alerts": 35.7,
+        "false_alerts": 17.3,
+        "precision": 0.6739,
+        "recall": 0.357,
+        "recall_by_type": {
+          "spray": 0.46,
+          "scan": 0.056,
+          "exfil": 0.656,
+          "slow_exfil": 0.256
+        }
+      },
+      "calibrated_0.2% + range_guard": {
+        "alerts": 92.4,
+        "true_alerts": 71.7,
+        "false_alerts": 20.7,
+        "precision": 0.7763,
+        "recall": 0.717,
+        "recall_by_type": {
+          "spray": 1.0,
+          "scan": 1.0,
+          "exfil": 0.628,
+          "slow_exfil": 0.24
+        }
+      }
+    },
+    "0.05": {
+      "contamination_0.1 (original)": {
+        "alerts": 1442.3,
+        "true_alerts": 487.4,
+        "false_alerts": 954.9,
+        "precision": 0.338,
+        "recall": 0.9748,
+        "recall_by_type": {
+          "spray": 1.0,
+          "scan": 0.9,
+          "exfil": 1.0,
+          "slow_exfil": 0.9992
+        }
+      },
+      "calibrated_fpr_0.2%": {
+        "alerts": 199.0,
+        "true_alerts": 182.6,
+        "false_alerts": 16.4,
+        "precision": 0.9178,
+        "recall": 0.3652,
+        "recall_by_type": {
+          "spray": 0.4936,
+          "scan": 0.072,
+          "exfil": 0.672,
+          "slow_exfil": 0.2232
+        }
+      },
+      "calibrated_0.2% + range_guard": {
+        "alerts": 374.9,
+        "true_alerts": 359.0,
+        "false_alerts": 15.9,
+        "precision": 0.9576,
+        "recall": 0.718,
+        "recall_by_type": {
+          "spray": 1.0,
+          "scan": 1.0,
+          "exfil": 0.6592,
+          "slow_exfil": 0.2128
+        }
+      }
+    }
+  },
+  "baseline_poisoning": {
+    "spray": {
+      "0.0": {
+        "forest": {
+          "recall": 0.356,
+          "false_alerts_per_day": 25.0
+        },
+        "forest+guard": {
+          "recall": 1.0,
+          "false_alerts_per_day": 11.9
+        }
+      },
+      "0.005": {
+        "forest": {
+          "recall": 0.3,
+          "false_alerts_per_day": 0.4
+        },
+        "forest+guard": {
+          "recall": 0.052,
+          "false_alerts_per_day": 11.5
+        }
+      },
+      "0.02": {
+        "forest": {
+          "recall": 0.048,
+          "false_alerts_per_day": 0.0
+        },
+        "forest+guard": {
+          "recall": 0.036,
+          "false_alerts_per_day": 5.0
+        }
+      }
+    },
+    "scan": {
+      "0.0": {
+        "forest": {
+          "recall": 0.06,
+          "false_alerts_per_day": 17.1
+        },
+        "forest+guard": {
+          "recall": 1.0,
+          "false_alerts_per_day": 13.3
+        }
+      },
+      "0.005": {
+        "forest": {
+          "recall": 0.192,
+          "false_alerts_per_day": 15.1
+        },
+        "forest+guard": {
+          "recall": 0.084,
+          "false_alerts_per_day": 11.0
+        }
+      },
+      "0.02": {
+        "forest": {
+          "recall": 0.056,
+          "false_alerts_per_day": 0.6
+        },
+        "forest+guard": {
+          "recall": 0.024,
+          "false_alerts_per_day": 8.3
+        }
+      }
+    },
+    "exfil": {
+      "0.0": {
+        "forest": {
+          "recall": 0.608,
+          "false_alerts_per_day": 19.1
+        },
+        "forest+guard": {
+          "recall": 0.568,
+          "false_alerts_per_day": 12.7
+        }
+      },
+      "0.005": {
+        "forest": {
+          "recall": 0.388,
+          "false_alerts_per_day": 2.2
+        },
+        "forest+guard": {
+          "recall": 0.236,
+          "false_alerts_per_day": 12.0
+        }
+      },
+      "0.02": {
+        "forest": {
+          "recall": 0.1,
+          "false_alerts_per_day": 1.5
+        },
+        "forest+guard": {
+          "recall": 0.052,
+          "false_alerts_per_day": 8.4
+        }
+      }
+    },
+    "slow_exfil": {
+      "0.0": {
+        "forest": {
+          "recall": 0.236,
+          "false_alerts_per_day": 20.1
+        },
+        "forest+guard": {
+          "recall": 0.368,
+          "false_alerts_per_day": 21.6
+        }
+      },
+      "0.005": {
+        "forest": {
+          "recall": 0.124,
+          "false_alerts_per_day": 13.8
+        },
+        "forest+guard": {
+          "recall": 0.06,
+          "false_alerts_per_day": 14.7
+        }
+      },
+      "0.02": {
+        "forest": {
+          "recall": 0.064,
+          "false_alerts_per_day": 6.7
+        },
+        "forest+guard": {
+          "recall": 0.032,
+          "false_alerts_per_day": 8.9
+        }
+      }
+    }
+  }
+}

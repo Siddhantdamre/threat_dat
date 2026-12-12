@@ -1,0 +1,21 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q tests
+      - name: Train and serve smoke test
+        run: |
+          python train_anomaly_model.py
+          python -c "from app import create_app; c = create_app().test_client(); assert c.post('/api/detect', json={'sessions': [[0, 8, 4, 4, 0, -1]]}).status_code == 200"
+      - name: Experiment smoke run (small)
+        run: python experiments/alert_quota.py --days 1 --sessions 2000 --out /tmp/aq.json
