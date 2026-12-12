@@ -3,62 +3,107 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>threat_dat Security Dashboard</title>
+  <title>threat_dat: what an anomaly detector's alert rate really means</title>
   <style>
     :root { --accent: #cf222e; --ink: #1f2328; --muted: #59636e; --bg: #f6f8fa; --line: #d0d7de; }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
-    header { padding: 56px 24px 40px; background: linear-gradient(135deg, #ffffff 0%, #eef4ff 100%); border-bottom: 1px solid var(--line); }
-    main { max-width: 1040px; margin: 0 auto; padding: 28px 20px 56px; }
-    .hero { max-width: 1040px; margin: 0 auto; }
-    .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: 0; text-transform: uppercase; font-size: 13px; }
-    h1 { font-size: clamp(34px, 7vw, 72px); line-height: 0.95; margin: 10px 0 18px; letter-spacing: 0; }
-    .tagline { max-width: 760px; color: var(--muted); font-size: 20px; line-height: 1.5; }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
-    a.button { color: #fff; background: var(--accent); padding: 12px 16px; text-decoration: none; border-radius: 8px; font-weight: 700; }
-    a.secondary { color: var(--accent); background: #fff; border: 1px solid var(--line); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    section, .widget { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 20px; }
-    section h2, .widget h2 { margin: 0 0 10px; font-size: 20px; }
-    section p, .widget p { color: var(--muted); line-height: 1.55; }
-    .widget { margin-top: 18px; }
-    .score-grid, .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
-    button, input, select { font: inherit; }
-    button { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 8px; padding: 11px; cursor: pointer; }
-    input, select { width: 100%; margin: 8px 0 16px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); }
-    .cards div { border: 1px solid var(--line); border-radius: 8px; padding: 16px; background: #f6f8fa; font-weight: 700; }
-    .artifact { position: relative; height: 240px; border-radius: 8px; background: radial-gradient(circle at center, #fff, #eef4ff); border: 1px solid var(--line); overflow: hidden; }
-    .artifact span { position: absolute; width: 120px; height: 92px; border: 3px solid var(--accent); border-radius: 42% 58% 46% 54%; opacity: .82; }
-    .artifact span:nth-child(1) { left: 28%; top: 34%; transform: rotate(-12deg); }
-    .artifact span:nth-child(2) { left: 42%; top: 28%; transform: rotate(21deg); }
-    .artifact span:nth-child(3) { left: 36%; top: 48%; transform: rotate(6deg); }
-    pre { overflow: auto; background: #0d1117; color: #e6edf3; padding: 16px; border-radius: 8px; }
-    .terminal { background: #0d1117; color: #7ee787; }
-    .terminal p { color: #7ee787; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
-    footer { color: var(--muted); font-size: 13px; margin-top: 28px; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+    header { padding: 40px 20px 28px; background: #fff; border-bottom: 1px solid var(--line); }
+    header div, main { max-width: 980px; margin: 0 auto; }
+    main { padding: 24px 20px 56px; }
+    h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.05; margin: 6px 0 12px; }
+    .eyebrow { color: var(--accent); font-weight: 700; text-transform: uppercase; font-size: 13px; }
+    .lead { color: var(--muted); font-size: 18px; line-height: 1.5; max-width: 760px; }
+    section { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 20px; margin-top: 18px; overflow-x: auto; }
+    h2 { margin: 0 0 8px; font-size: 20px; }
+    p { color: var(--muted); line-height: 1.55; }
+    label { font-weight: 600; margin-right: 8px; }
+    select { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums; }
+    th, td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+    th:first-child, td:first-child { text-align: left; }
+    .bar { height: 10px; background: var(--accent); border-radius: 3px; display: inline-block; vertical-align: middle; }
+    code { background: #eff1f3; padding: 1px 5px; border-radius: 4px; }
+    footer { color: var(--muted); font-size: 13px; margin-top: 24px; }
   </style>
 </head>
 <body>
   <header>
-    <div class="hero">
-      <div class="eyebrow">Live project surface</div>
-      <h1>threat_dat Security Dashboard</h1>
-      <p class="tagline">Threat-intelligence dashboard with anomaly detection, Elasticsearch, Docker, and React views.</p>
-      <div class="actions">
-        <a class="button" href="https://github.com/Siddhantdamre/threat_dat">View repository</a>
-        <a class="button secondary" href="https://github.com/Siddhantdamre">GitHub profile</a>
-      </div>
+    <div>
+      <div class="eyebrow">threat_dat · synthetic-log experiments</div>
+      <h1>1,021 alerts on a day with zero attacks</h1>
+      <p class="lead">An Isolation Forest with <code>contamination=0.1</code> flags a fixed 10% of traffic whatever happens.
+        Calibrating the threshold fixes the volume; a range guard fixes the forest's blindness to values beyond its training data;
+        neither survives an attacker who was already in the baseline.</p>
     </div>
   </header>
   <main>
-    <div class="grid"><section><h2>Novelty</h2><p>Connects anomaly detection and threat-intelligence signals to an operator dashboard workflow.</p></section>
-<section><h2>Demo</h2><p>Preview synthetic threat events and severity triage.</p></section>
-<section><h2>Next Upgrade</h2><p>Add Docker demo data and real Elasticsearch-backed dashboard screenshots.</p></section></div>
-    
-        <div class="widget"><h2>Threat Triage</h2><table><tr><th>Event</th><th>Severity</th></tr><tr><td>Credential spray pattern</td><td>High</td></tr><tr><td>Port scan cluster</td><td>Medium</td></tr></table></div>
-    <footer>Generated demo surface on 2026-05-14. Replace this with the full deployed app as the project matures.</footer>
+    <section>
+      <h2>Alerts per day by attack prevalence</h2>
+      <label for="prev">Share of sessions that are attacks</label>
+      <select id="prev"></select>
+      <table>
+        <thead><tr><th>Detector</th><th>Alerts/day</th><th>False alerts</th><th></th><th>Precision</th><th>Recall</th></tr></thead>
+        <tbody id="quota"></tbody>
+      </table>
+      <p id="by-type"></p>
+    </section>
+    <section>
+      <h2>When the attack was already in the baseline</h2>
+      <p>Recall on each attack type when that share of the baseline and calibration window was the same attack (1% prevalence on test days, threshold calibrated to 0.2% false alarms).</p>
+      <table>
+        <thead><tr><th>Attack</th><th>Detector</th><th>0% poisoned</th><th>0.5%</th><th>2%</th></tr></thead>
+        <tbody id="poison"></tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Why scans slip past the forest</h2>
+      <p>Isolation Forest trees split only between the minimum and maximum values seen in training. A session touching 100,000 ports lands in the same leaf as the busiest normal session seen in training and gets the same score (13 ports was the training maximum in one run). The range guard flags anything outside the calibration window's range; for an exchangeable normal session each bound is exceeded with probability at most 1/(n+1), so six features and 10,000 calibration sessions cost at most 0.12% extra false alarms.</p>
+    </section>
+    <footer id="meta">Loading results…</footer>
   </main>
+  <script>
+    const pct = (x) => (x === null || x === undefined ? "–" : `${(x * 100).toFixed(1)}%`);
+    const cell = (text) => { const td = document.createElement("td"); td.textContent = text; return td; };
+    fetch("./results/alert_quota.json").then((r) => r.json()).then((data) => {
+      const select = document.getElementById("prev");
+      Object.keys(data.alert_quota).forEach((p) => select.append(new Option(pct(Number(p)), p)));
+      select.value = "0.01";
+      const maxAlerts = Math.max(...Object.values(data.alert_quota).flatMap((row) => Object.values(row).map((v) => v.false_alerts)));
+      const draw = () => {
+        const row = data.alert_quota[select.value];
+        document.getElementById("quota").replaceChildren(...Object.entries(row).map(([name, v]) => {
+          const tr = document.createElement("tr");
+          const bar = document.createElement("td");
+          const span = document.createElement("span");
+          span.className = "bar";
+          span.style.width = `${Math.max(2, (v.false_alerts / maxAlerts) * 160)}px`;
+          bar.append(span);
+          [cell(name), cell(v.alerts.toFixed(0)), cell(v.false_alerts.toFixed(0)), bar, cell(pct(v.precision)), cell(pct(v.recall))].forEach((c) => tr.append(c));
+          return tr;
+        }));
+        document.getElementById("by-type").textContent = Object.entries(row)
+          .filter(([, v]) => Object.keys(v.recall_by_type).length)
+          .map(([name, v]) => `${name}: ` + Object.entries(v.recall_by_type).map(([k, r]) => `${k} ${pct(r)}`).join(", "))
+          .join(" · ") || "No attacks on these days, so every alert is a false alarm.";
+      };
+      select.addEventListener("change", draw);
+      draw();
+      const rows = [];
+      for (const [kind, shares] of Object.entries(data.baseline_poisoning)) {
+        for (const det of ["forest", "forest+guard"]) {
+          const tr = document.createElement("tr");
+          [kind, det, ...Object.values(shares).map((s) => pct(s[det].recall))].forEach((t) => tr.append(cell(t)));
+          rows.push(tr);
+        }
+      }
+      document.getElementById("poison").replaceChildren(...rows);
+      document.getElementById("meta").textContent =
+        `${data.days_per_setting} days × ${data.sessions_per_day.toLocaleString()} sessions per setting, seed ${data.seed}. Data: ${data.data}. Regenerate with: ${data.generated_by}`;
+    }).catch((err) => {
+      document.getElementById("meta").textContent = "Could not load results/alert_quota.json (serve docs/ over http).";
+      console.error(err);
+    });
+  </script>
 </body>
 </html>
