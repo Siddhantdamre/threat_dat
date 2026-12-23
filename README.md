@@ -3,7 +3,20 @@
 Isolation Forest anomaly detection for security logs, a Flask API around it, and
 two measured failure modes that matter more than the model choice.
 
-## Headline
+## Real traffic: the benchmark score does not survive a new attack
+
+On real CSE-CIC-IDS2018 flows, a random forest catches 99.6–100% of five attack families when all days are shuffled together, as papers on this dataset report. Hold out one day, so the attack family is new to it, and it catches a **median of 2.4%** at the same 1% false-alarm budget. The benign-only anomaly detector does no better overall (1.8%), but it is the only one that catches unseen web attacks (34–51%, against 4–5%).
+
+The study was pre-registered (`8195f89`), and three of its seven predictions held. It also found that seven of the eight published daily files are cut off at exactly 1,048,575 rows, Excel's row limit, and that 20–47% of each day's flows are exact duplicates. Full write-up: [`docs/cross_day/RESULTS.md`](docs/cross_day/RESULTS.md).
+
+| Test | Random forest | Anomaly detector |
+|---|---:|---:|
+| All days shuffled (benchmark) | 84.7% (99.6–100% on 5 of 8 families) | 2.2% |
+| New attack family (leave one day out), median | **2.4%** | **1.8%** |
+| New web attacks | 4–5% | 34–51% |
+
+## Synthetic logs: two failure modes in the original detector
+
 
 On synthetic session logs with labelled attacks (`python experiments/alert_quota.py`,
 10 days of 10,000 sessions per setting, results in
@@ -47,6 +60,8 @@ python -m pytest -q tests                  # 11 tests, ~10 s
 python train_anomaly_model.py              # writes models/anomaly_detection_model.pkl
 python run.py                              # API on http://localhost:5000
 python experiments/alert_quota.py          # regenerates the table (~2 min)
+# real traffic: put the 8 CSE-CIC-IDS2018 day files in data/cic2018/ (see docs/cross_day), then
+python experiments/cross_day.py            # ~10 min, writes docs/cross_day/results.json
 ```
 
 Example request (feature order: failed_logins, log_bytes_out, distinct_ports,

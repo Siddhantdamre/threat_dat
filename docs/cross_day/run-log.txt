@@ -1,0 +1,32 @@
+00:41:06 Wednesday-14-02-2018 {'raw': 1048575, 'clean': 1044751, 'deduplicated': 619346, 'labels': {'Benign': 525245, 'SSH-Bruteforce': 94048, 'FTP-BruteForce': 53}, 'sampled_benign': 150000, 'sampled_attack': 30000}
+00:41:06 Thursday-15-02-2018 {'raw': 1048575, 'clean': 1040548, 'deduplicated': 794812, 'labels': {'Benign': 743498, 'DoS attacks-GoldenEye': 41406, 'DoS attacks-Slowloris': 9908}, 'sampled_benign': 150000, 'sampled_attack': 30000}
+00:41:06 Friday-16-02-2018 {'raw': 1048575, 'clean': 1048574, 'deduplicated': 591873, 'labels': {'Benign': 446619, 'DoS attacks-Hulk': 145199, 'DoS attacks-SlowHTTPTest': 55}, 'sampled_benign': 150000, 'sampled_attack': 30000}
+00:41:06 Wednesday-21-02-2018 {'raw': 1048575, 'clean': 1048575, 'deduplicated': 561396, 'labels': {'Benign': 360805, 'DDOS attack-HOIC': 198861, 'DDOS attack-LOIC-UDP': 1730}, 'sampled_benign': 150000, 'sampled_attack': 30000}
+00:41:06 Thursday-22-02-2018 {'raw': 1048575, 'clean': 1042965, 'deduplicated': 830224, 'labels': {'Benign': 829883, 'Brute Force -Web': 228, 'Brute Force -XSS': 79, 'SQL Injection': 34}, 'sampled_benign': 150000, 'sampled_attack': 341}
+00:41:06 Friday-23-02-2018 {'raw': 1048575, 'clean': 1042867, 'deduplicated': 829409, 'labels': {'Benign': 828866, 'Brute Force -Web': 342, 'Brute Force -XSS': 150, 'SQL Injection': 51}, 'sampled_benign': 150000, 'sampled_attack': 543}
+00:41:06 Wednesday-28-02-2018 {'raw': 613104, 'clean': 606902, 'deduplicated': 458133, 'labels': {'Benign': 401684, 'Infilteration': 56449}, 'sampled_benign': 150000, 'sampled_attack': 30000}
+00:41:06 Friday-02-03-2018 {'raw': 1048575, 'clean': 1044525, 'deduplicated': 771587, 'labels': {'Benign': 627052, 'Bot': 144535}, 'sampled_benign': 150000, 'sampled_attack': 30000}
+00:41:09 E1 random forest
+00:41:48 E1 anomaly
+00:42:08 E1 {'random_forest': (0.847, 0.0095), 'anomaly': (0.022, 0.01)}
+00:42:09 E2 Wednesday-14-02-2018 unseen
+00:42:49    rf {'recall': 0.0002666666666666667, 'false_alarm': 0.004406666666666666, 'attacks': 30000, 'benign': 150000} | anomaly {'recall': 0.0, 'false_alarm': 0.0113, 'attacks': 30000, 'benign': 150000}
+00:42:50 E2 Thursday-15-02-2018 unseen
+00:43:31    rf {'recall': 0.006366666666666666, 'false_alarm': 0.00614, 'attacks': 30000, 'benign': 150000} | anomaly {'recall': 0.0903, 'false_alarm': 0.014726666666666667, 'attacks': 30000, 'benign': 150000}
+00:43:32 E2 Friday-16-02-2018 unseen
+00:44:12    rf {'recall': 0.2612, 'false_alarm': 0.00020666666666666666, 'attacks': 30000, 'benign': 150000} | anomaly {'recall': 0.0, 'false_alarm': 6.666666666666667e-06, 'attacks': 30000, 'benign': 150000}
+00:44:13 E2 Wednesday-21-02-2018 unseen
+00:44:51    rf {'recall': 0.0010666666666666667, 'false_alarm': 2e-05, 'attacks': 30000, 'benign': 150000} | anomaly {'recall': 0.009, 'false_alarm': 0.0009066666666666666, 'attacks': 30000, 'benign': 150000}
+00:44:52 E2 Thursday-22-02-2018 seen family
+00:45:32    rf {'recall': 0.7653958944281525, 'false_alarm': 0.0031266666666666665, 'attacks': 341, 'benign': 150000} | anomaly {'recall': 0.31085043988269795, 'false_alarm': 0.012313333333333334, 'attacks': 341, 'benign': 150000}
+00:45:33 E2 Friday-23-02-2018 seen family
+00:46:10    rf {'recall': 0.5598526703499079, 'false_alarm': 0.0032, 'attacks': 543, 'benign': 150000} | anomaly {'recall': 0.5064456721915286, 'false_alarm': 0.013133333333333334, 'attacks': 543, 'benign': 150000}
+00:46:11 E2 Wednesday-28-02-2018 unseen
+00:46:44    rf {'recall': 0.05103333333333333, 'false_alarm': 0.03985333333333333, 'attacks': 30000, 'benign': 150000} | anomaly {'recall': 0.027166666666666665, 'false_alarm': 0.02732, 'attacks': 30000, 'benign': 150000}
+00:46:45 E2 Friday-02-03-2018 unseen
+00:47:22    rf {'recall': 0.0026, 'false_alarm': 0.009186666666666666, 'attacks': 30000, 'benign': 150000} | anomaly {'recall': 0.0, 'false_alarm': 0.012366666666666666, 'attacks': 30000, 'benign': 150000}
+00:47:23 E2 Thursday-22-02-2018 unseen
+00:47:55    rf {'recall': 0.0469208211143695, 'false_alarm': 0.0032933333333333334, 'attacks': 341, 'benign': 150000} | anomaly {'recall': 0.33724340175953077, 'false_alarm': 0.0126, 'attacks': 341, 'benign': 150000}
+00:47:56 E2 Friday-23-02-2018 unseen
+00:48:32    rf {'recall': 0.0423572744014733, 'false_alarm': 0.0032933333333333334, 'attacks': 543, 'benign': 150000} | anomaly {'recall': 0.5064456721915286, 'false_alarm': 0.013926666666666667, 'attacks': 543, 'benign': 150000}
+00:48:32 done -> docs/cross_day/results.json
