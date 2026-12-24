@@ -3,6 +3,33 @@
 Isolation Forest anomaly detection for security logs, a Flask API around it, and
 two measured failure modes that matter more than the model choice.
 
+## Flow triage: upload real traffic, get verdicts you can act on
+
+```
+pip install -r requirements.txt
+python run.py            # then open http://127.0.0.1:5000
+```
+
+Upload a CICFlowMeter flow export (CSV, gzip or zip; CSE-CIC-IDS2018 or CIC-IDS2017 column names; up to 500 MB). Each flow gets one of three verdicts:
+
+- **Known attack type**: a random forest names one of 13 attack types it was trained on.
+- **Unusual**: a benign-only isolation forest plus a range guard flags traffic unlike anything in training, and says which value was out of range.
+- **Normal**: neither fired. The page says plainly that this means "not like what we know", not "safe", because on attack types it had never seen the known-attack detector caught a median of 2.4% (see below).
+
+Before scoring, the page checks the file itself: rows cut off at a spreadsheet's limit, duplicate flows, broken values, repeated header lines, missing columns, semicolon separators and Excel workbooks. You choose the alert budget (0.1% to 5% of normal flows flagged), and if the file has a `Label` column the page scores itself against it. With source addresses it also groups flagged flows by machine. Flagged flows download as CSV.
+
+**Measured on the built-in sample** (3,100 real flows from three days, 741 attacks of six types, held out of training):
+
+| Alert budget | Attacks caught | Benign flows flagged |
+|---:|---:|---:|
+| 0.1% | 59.5% | 0.24% |
+| 1% | 80.4% | 1.17% |
+| 5% | 94.2% | 6.4% |
+
+The same sample scored 98.2% before it was held out of training, so a self-score on training flows overstates recall by about 18 points; the page warns about this. SQL injection (57%) and web login brute force (68%) are the weakest types. A full day file (1,048,575 rows) takes about a minute.
+
+The models (`models/flows.joblib`, 13 MB, saved with scikit-learn 1.9.1) are committed. To retrain from the eight public day files: `python -m app.flows.train` (about 6 minutes; the download links are in `experiments/cross_day.py`).
+
 ## Real traffic: the benchmark score does not survive a new attack
 
 On real CSE-CIC-IDS2018 flows, a random forest catches 99.6–100% of five attack families when all days are shuffled together, as papers on this dataset report. Hold out one day, so the attack family is new to it, and it catches a **median of 2.4%** at the same 1% false-alarm budget. The benign-only anomaly detector does no better overall (1.8%), but it is the only one that catches unseen web attacks (34–51%, against 4–5%).

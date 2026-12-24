@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow triage · threat_dat</title>
+<link rel="stylesheet" href="/static/triage.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Flow triage</h1>
+    <p class="lede">Upload network flows exported by CICFlowMeter. Each flow gets one of three verdicts: a <b>known attack type</b>, <b>unusual</b> traffic unlike anything in training, or <b>normal</b>. The page also checks the file itself, and if the file has labels, scores itself against them.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card upload" id="upload">
+    <form id="form">
+      <label class="drop" id="drop" for="file">
+        <input type="file" id="file" name="file" accept=".csv,text/csv">
+        <span class="drop-title" id="drop-title">Drop a flow CSV here, or choose a file</span>
+        <span class="drop-sub">CSE-CIC-IDS2018 or CIC-IDS2017 column names. Up to 500 MB; about 30 seconds per million flows.</span>
+      </label>
+      <div class="controls">
+        <label>Alert budget
+          <select id="budget" name="budget">
+            <option value="0.001">0.1% of normal flows</option>
+            <option value="0.005">0.5%</option>
+            <option value="0.01" selected>1%</option>
+            <option value="0.02">2%</option>
+            <option value="0.05">5%</option>
+          </select>
+        </label>
+        <button type="submit" id="go" disabled>Analyse</button>
+        <button type="button" id="sample" class="ghost">Try a sample file</button>
+      </div>
+      <p class="hint">The alert budget is the share of normal traffic you accept being flagged. A lower budget means fewer false alarms and more missed attacks.</p>
+    </form>
+    <div id="busy" class="busy" hidden><span class="spinner" aria-hidden="true"></span><span id="busy-text">Reading flows…</span></div>
+    <div id="error" class="error" role="alert" hidden></div>
+  </section>
+
+  <section id="results" hidden>
+    <div class="card limits">
+      <h2>What these verdicts can and cannot see</h2>
+      <p id="limits-text"></p>
+    </div>
+
+    <div class="cards4" id="summary"></div>
+
+    <div class="grid2">
+      <section class="card">
+        <h2>Checks on the file</h2>
+        <ul class="checks" id="checks"></ul>
+        <p class="meta" id="filemeta"></p>
+      </section>
+      <section class="card">
+        <h2>Known attack types found</h2>
+        <div id="bytype"></div>
+      </section>
+    </div>
+
+    <section class="card" id="eval-card" hidden>
+      <h2>Scored against the file's own labels</h2>
+      <p class="meta" id="eval-note"></p>
+      <div class="cards2" id="eval-summary"></div>
+      <table class="tbl" id="eval-table"><thead><tr><th>Attack type</th><th class="n">Flows</th><th class="n">Caught</th><th class="n">Named right</th><th>Type known to model?</th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <section class="card" id="src-card" hidden>
+      <h2>Machines sending flagged traffic</h2>
+      <p class="meta">Volume attacks such as brute force and DoS show up as one machine sending many flagged flows.</p>
+      <table class="tbl" id="src-table"><thead><tr><th>Source</th><th class="n">Flows</th><th class="n">Known</th><th class="n">Unusual</th><th class="n">Flagged</th><th>Main type</th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <section class="card">
+      <div class="row-between">
+        <h2>Flagged flows <span class="meta" id="flag-count"></span></h2>
+        <div class="filters" role="group" aria-label="Filter flagged flows">
+          <button class="chip on" data-f="all">All</button>
+          <button class="chip" data-f="known">Known</button>
+          <button class="chip" data-f="unusual">Unusual</button>
+          <button class="ghost small" id="export">Download CSV</button>
+        </div>
+      </div>
+      <div class="scroll"><table class="tbl" id="flag-table"><thead></thead><tbody></tbody></table></div>
+    </section>
+  </section>
+</main>
+<footer class="wrap foot">
+  Models trained on CSE-CIC-IDS2018 (Sharafaldin et al., 2018). Method and the pre-registered test behind the limits: <a href="https://github.com/Siddhantdamre/threat_dat/blob/main/docs/cross_day/RESULTS.md">docs/cross_day/RESULTS.md</a>.
+</footer>
+<script src="/static/triage.js"></script>
+</body>
+</html>
