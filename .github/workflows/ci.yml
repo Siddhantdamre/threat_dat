@@ -12,7 +12,13 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: pip install -r requirements.txt
-      - run: python -m pytest -q tests
+      - name: Tests
+        run: |
+          python -m pytest -q tests -p no:cacheprovider --tb=line -rf 2>&1 | tee pytest.log
+          status=${PIPESTATUS[0]}
+          # surface failures as annotations, which are readable without opening the log
+          grep -E "^(FAILED|ERROR)|Error:|error:" pytest.log | head -20 | while read -r line; do echo "::error::$line"; done
+          exit $status
       - name: Train and serve smoke test
         run: |
           python train_anomaly_model.py
