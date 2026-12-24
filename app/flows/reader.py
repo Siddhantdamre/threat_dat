@@ -74,8 +74,9 @@ def _open(source) -> io.IOBase:
     elif isinstance(source, str) or hasattr(source, "__fspath__"):
         source = open(source, "rb")
     head = source.read(4)
-    source.seek(0) if source.seekable() else None
-    if not source.seekable():
+    try:  # uploads on Python 3.10 arrive as SpooledTemporaryFile, which has seek() but no seekable()
+        source.seek(0)
+    except (AttributeError, OSError, io.UnsupportedOperation):
         source = io.BytesIO(head + source.read())
     if head[:2] == b"\x1f\x8b":
         import gzip

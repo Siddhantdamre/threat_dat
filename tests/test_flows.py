@@ -127,3 +127,15 @@ def test_excel_workbook_is_refused_with_advice():
 def test_empty_file():
     with pytest.raises(ValueError, match="empty"):
         read_flows(b"")
+
+
+def test_stream_without_seekable_method():
+    class OldSpooled:  # Python 3.10's SpooledTemporaryFile: seek() but no seekable()
+        def __init__(self, data):
+            self._b = io.BytesIO(data)
+        def read(self, n=-1):
+            return self._b.read(n)
+        def seek(self, pos, whence=0):
+            return self._b.seek(pos, whence)
+    f = read_flows(OldSpooled(csv([flow(i) for i in range(5)], FEATURES)))
+    assert f.X.shape[0] == 5
